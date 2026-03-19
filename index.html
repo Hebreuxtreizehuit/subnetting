@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subnetting Pro Coach Commercial</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="brandEyebrow">Commercial Edition</p>
+        <h1 id="brandTitle">Subnetting Pro Coach</h1>
+        <p class="subtext" id="brandSubtitle">Graphical subnet calculator, smart quiz engine, PDF workbook viewer, offline study, and optional cloud sync.</p>
+      </div>
+      <div class="top-actions">
+        <button id="langToggle" class="ghost">FR</button>
+        <button id="installBtn" class="primary hidden">Install</button>
+      </div>
+    </header>
+
+    <section class="hero grid-2">
+      <div class="card hero-card">
+        <div class="pill-row">
+          <span class="pill" id="offlinePill">Offline ready</span>
+          <span class="pill success" id="syncPill">Local save active</span>
+        </div>
+        <h2 id="heroTitle">Train like a real network analyst</h2>
+        <p id="heroText">Use the visual calculator, generate targeted quizzes, load your workbook, save notes, and optionally connect Firebase for login and cloud sync.</p>
+        <div class="stats-row">
+          <div><strong id="statSolved">0</strong><span id="statSolvedLabel">Solved</span></div>
+          <div><strong id="statAccuracy">0%</strong><span id="statAccuracyLabel">Accuracy</span></div>
+          <div><strong id="statStreak">0</strong><span id="statStreakLabel">Streak</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 id="launchTitle">Launch Checklist</h3>
+        <ol class="checklist">
+          <li id="launch1">Customize app name and icon.</li>
+          <li id="launch2">Add your Firebase credentials.</li>
+          <li id="launch3">Test install and offline mode.</li>
+          <li id="launch4">Wrap with Capacitor or publish as PWA.</li>
+        </ol>
+        <div class="btn-row wrap">
+          <a class="primary linklike" href="README.md" target="_blank" id="readmeBtn">Open Setup Guide</a>
+          <button class="secondary" data-tab-jump="cloud" id="cloudBtn">Open Cloud Setup</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="calculator" id="tabCalc">Calculator</button>
+      <button class="tab" data-tab="quiz" id="tabQuiz">Quiz</button>
+      <button class="tab" data-tab="workbook" id="tabWorkbook">Workbook</button>
+      <button class="tab" data-tab="notes" id="tabNotes">Notes</button>
+      <button class="tab" data-tab="cloud" id="tabCloud">Cloud</button>
+      <button class="tab" data-tab="admin" id="tabAdmin">Dashboard</button>
+    </nav>
+
+    <main>
+      <section id="calculator" class="panel active">
+        <div class="grid-2">
+          <div class="card">
+            <h3 id="calcTitle">Graphical Subnet Calculator</h3>
+            <p class="subtext" id="calcText">Enter an IPv4 address and CIDR prefix to calculate network, broadcast, host range, subnet mask, wildcard, block size, and binary view.</p>
+            <div class="form-grid">
+              <label>
+                <span id="ipLabel">IPv4 Address</span>
+                <input id="ipInput" value="192.168.1.130" placeholder="192.168.1.130" />
+              </label>
+              <label>
+                <span id="prefixLabel">Prefix</span>
+                <input id="prefixInput" type="number" min="1" max="30" value="26" />
+              </label>
+            </div>
+            <div class="btn-row">
+              <button class="primary" id="calcBtn">Calculate</button>
+              <button class="secondary" id="sampleBtn">Load Example</button>
+              <button class="secondary" id="copyBtn">Copy Results</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 id="resultTitle">Results</h3>
+            <div class="result-grid">
+              <div><span id="lblNetwork">Network</span><strong id="networkOut">-</strong></div>
+              <div><span id="lblBroadcast">Broadcast</span><strong id="broadcastOut">-</strong></div>
+              <div><span id="lblFirst">First Host</span><strong id="firstOut">-</strong></div>
+              <div><span id="lblLast">Last Host</span><strong id="lastOut">-</strong></div>
+              <div><span id="lblMask">Subnet Mask</span><strong id="maskOut">-</strong></div>
+              <div><span id="lblWildcard">Wildcard</span><strong id="wildOut">-</strong></div>
+              <div><span id="lblTotal">Total Hosts</span><strong id="totalOut">-</strong></div>
+              <div><span id="lblUsable">Usable Hosts</span><strong id="usableOut">-</strong></div>
+              <div><span id="lblBlock">Block Size</span><strong id="blockOut">-</strong></div>
+              <div><span id="lblClass">Class</span><strong id="classOut">-</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 id="visualTitle">Visual Breakdown</h3>
+          <p class="subtext" id="visualText">Blue bits are network bits. Gold bits are host bits.</p>
+          <div id="bitBar" class="bitbar"></div>
+          <div class="binary-grid">
+            <div><span id="ipBinaryLabel">IP in binary</span><code id="ipBinaryOut">-</code></div>
+            <div><span id="maskBinaryLabel">Mask in binary</span><code id="maskBinaryOut">-</code></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3 id="quizTitle">Smart Quiz Generator</h3>
+            <p class="subtext" id="quizText">Generate fresh subnetting questions by difficulty and question type. Works offline.</p>
+            <div class="form-grid">
+              <label>
+                <span id="difficultyLabel">Difficulty</span>
+                <select id="difficultySelect">
+                  <option value="easy">Easy</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </label>
+              <label>
+                <span id="typeLabel">Question Type</span>
+                <select id="typeSelect">
+                  <option value="mixed">Mixed</option>
+                  <option value="network">Network</option>
+                  <option value="broadcast">Broadcast</option>
+                  <option value="range">Range</option>
+                  <option value="hosts">Hosts</option>
+                </select>
+              </label>
+            </div>
+            <div class="btn-row">
+              <button class="primary" id="generateBtn">Generate</button>
+              <button class="secondary" id="showBtn">Show Answer</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 id="questionHeading">Current Question</h3>
+            <p id="questionText">Press Generate to begin.</p>
+            <label>
+              <span id="answerLabel">Your Answer</span>
+              <input id="answerInput" placeholder="Type your answer" />
+            </label>
+            <div class="btn-row">
+              <button class="primary" id="checkBtn">Check Answer</button>
+              <button class="secondary" id="nextBtn">Next</button>
+            </div>
+            <div class="feedback neutral" id="feedback">Ready.</div>
+            <div class="answer-box hidden" id="answerBox"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="workbook" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3 id="pdfTitle">Workbook PDF</h3>
+            <p class="subtext" id="pdfText">Your workbook is bundled in the app. You can also load another PDF from your device during a study session.</p>
+            <div class="btn-row wrap">
+              <a class="primary linklike" href="assets/workbook.pdf" target="_blank" id="openBundled">Open Bundled PDF</a>
+              <label class="secondary upload-label" for="pdfInput" id="uploadPdfBtn">Upload New PDF</label>
+              <input id="pdfInput" type="file" accept="application/pdf" hidden />
+            </div>
+            <p class="tiny" id="pdfHint">Uploaded files stay only in your current browser session.</p>
+          </div>
+          <div class="card viewer-card"><iframe id="pdfFrame" src="assets/workbook.pdf" title="Workbook"></iframe></div>
+        </div>
+      </section>
+
+      <section id="notes" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3 id="notesTitle">Study Notes</h3>
+            <p class="subtext" id="notesText">Save rules, reminders, formulas, and worked examples.</p>
+            <textarea id="notesArea" rows="14" placeholder="Write your notes here..."></textarea>
+            <div class="btn-row">
+              <button class="primary" id="saveNotesBtn">Save Notes</button>
+              <button class="secondary" id="clearNotesBtn">Clear</button>
+              <button class="secondary" id="exportNotesBtn">Export Notes</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 id="perfTitle">Performance</h3>
+            <div class="result-grid">
+              <div><span id="pSolved">Solved</span><strong id="dashSolved">0</strong></div>
+              <div><span id="pCorrect">Correct</span><strong id="dashCorrect">0</strong></div>
+              <div><span id="pWrong">Wrong</span><strong id="dashWrong">0</strong></div>
+              <div><span id="pAcc">Accuracy</span><strong id="dashAccuracy">0%</strong></div>
+              <div><span id="pStreak">Streak</span><strong id="dashStreak">0</strong></div>
+              <div><span id="pBest">Best Streak</span><strong id="dashBest">0</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cloud" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3 id="cloudTitle">Optional Cloud Sync</h3>
+            <p class="subtext" id="cloudText">This version is ready for Firebase login and cloud sync. Add your credentials in <code>js/firebase-config.js</code>.</p>
+            <div class="form-grid">
+              <label><span id="emailLabel">Email</span><input id="emailInput" type="email" placeholder="student@example.com" /></label>
+              <label><span id="passwordLabel">Password</span><input id="passwordInput" type="password" placeholder="••••••••" /></label>
+            </div>
+            <div class="btn-row wrap">
+              <button class="primary" id="signupBtn">Create Account</button>
+              <button class="secondary" id="loginBtn">Sign In</button>
+              <button class="secondary" id="logoutBtn">Sign Out</button>
+              <button class="secondary" id="syncNowBtn">Sync Now</button>
+            </div>
+            <div class="feedback neutral" id="cloudStatus">Cloud features are currently running in local-only mode.</div>
+          </div>
+          <div class="card">
+            <h3 id="cloudStepsTitle">How to activate cloud mode</h3>
+            <ol class="checklist">
+              <li id="cloudStep1">Create a Firebase project.</li>
+              <li id="cloudStep2">Enable Authentication and Firestore.</li>
+              <li id="cloudStep3">Paste your config values into the file.</li>
+              <li id="cloudStep4">Deploy to Netlify or wrap for Play Store release.</li>
+            </ol>
+            <div class="code-note">
+              <strong>File:</strong> <code>js/firebase-config.js</code>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin" class="panel">
+        <div class="grid-2">
+          <div class="card">
+            <h3 id="dashboardTitle">Commercial Dashboard</h3>
+            <p class="subtext" id="dashboardText">A starter admin-style summary for learner progress. Local data today; cloud-ready later.</p>
+            <div class="result-grid">
+              <div><span id="aUsers">Active User</span><strong id="adminUser">Guest</strong></div>
+              <div><span id="aMode">Storage</span><strong id="adminMode">Local</strong></div>
+              <div><span id="aQuizzes">Quiz Sessions</span><strong id="adminQuizzes">0</strong></div>
+              <div><span id="aLast">Last Sync</span><strong id="adminLastSync">Never</strong></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 id="deployTitle">Release Path</h3>
+            <ol class="checklist">
+              <li id="deploy1">Deploy as a PWA on Netlify or Firebase Hosting.</li>
+              <li id="deploy2">Wrap with Capacitor for Android Studio export.</li>
+              <li id="deploy3">Create screenshots and privacy policy.</li>
+              <li id="deploy4">Submit AAB/APK to Google Play Console.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
